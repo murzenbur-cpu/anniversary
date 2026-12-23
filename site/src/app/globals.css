@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+:root {
+  --rose: #e8a4b8;
+  --rose-deep: #d46a8a;
+  --blush: #fde8ee;
+  --lavender: #e6d9f2;
+  --lavender-deep: #c9b3e6;
+  --peach: #f9dccd;
+  --cream: #fffaf7;
+  --ink: #4a3640;
+  --ink-soft: #7a6570;
+  --gold: #d4a373;
+  --background: #fffaf7;
+  --foreground: #4a3640;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-blush: var(--blush);
+  --color-lavender: var(--lavender);
+  --color-lavender-deep: var(--lavender-deep);
+  --color-peach: var(--peach);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-nunito);
+  --font-serif: var(--font-playfair);
+  --font-script: var(--font-dancing);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-nunito), "Nunito", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+.font-script {
+  font-family: var(--font-dancing), "Dancing Script", cursive;
+}
+
+::selection {
+  background: #f3c6d3;
+  color: #4a3640;
+}
+
+/* soft paper grain */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(212, 163, 115, 0.07) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* floating animation */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(25deg) scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes theatreFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--drift, 12px), -105vh, 0) rotate(18deg) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes theatreSparkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1.15) rotate(20deg); }
+}
+@keyframes spotlightBreathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+@keyframes curtainSway {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(0.4deg); }
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 4s ease-in-out infinite;
+}
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spinSlow 8s linear infinite;
+}
+
+.theatre-velvet {
+  background-color: #c05a7d;
+  background-image:
+    linear-gradient(90deg, rgba(74, 20, 42, 0.22) 0%, transparent 12%, rgba(255, 220, 232, 0.14) 24%, rgba(74, 20, 42, 0.18) 38%, transparent 52%, rgba(255, 220, 232, 0.12) 66%, rgba(74, 20, 42, 0.2) 82%, transparent 100%),
+    repeating-linear-gradient(90deg, #b34a6d 0px, #d16b8e 22px, #a83f62 42px, #d97a9b 64px, #ae4669 86px);
+  box-shadow: inset 0 -40px 70px rgba(74, 20, 42, 0.3), inset 0 30px 50px rgba(74, 20, 42, 0.18);
+}
+.theatre-velvet-left {
+  box-shadow: inset -26px 0 46px rgba(74, 20, 42, 0.4), inset 0 -40px 70px rgba(74, 20, 42, 0.3);
+}
+.theatre-velvet-right {
+  box-shadow: inset 26px 0 46px rgba(74, 20, 42, 0.4), inset 0 -40px 70px rgba(74, 20, 42, 0.3);
+}
+.theatre-valance {
+  background:
+    linear-gradient(180deg, rgba(74, 20, 42, 0.35), transparent 70%),
+    repeating-linear-gradient(90deg, #b34a6d 0px, #d16b8e 26px, #a83f62 48px, #d97a9b 70px, #ae4669 92px);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 93% 88%, 86% 70%, 79% 88%, 72% 70%, 65% 88%, 58% 70%, 50% 92%, 42% 70%, 35% 88%, 28% 70%, 21% 88%, 14% 70%, 7% 88%, 0 70%);
+}
+.theatre-spotlight {
+  background: radial-gradient(ellipse 52% 60% at 50% 44%, rgba(255, 250, 246, 0.92) 0%, rgba(255, 233, 240, 0.65) 36%, rgba(255, 216, 229, 0.18) 66%, transparent 100%);
+  animation: spotlightBreathe 6s ease-in-out infinite;
+}
+.theatre-float {
+  animation: theatreFloat var(--duration, 14s) linear var(--delay, 0s) infinite;
+}
+.theatre-sparkle {
+  animation: theatreSparkle var(--duration, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+.theatre-curtain-sway {
+  animation: curtainSway 7s ease-in-out infinite;
+}
+.gold-trim {
+  background: linear-gradient(180deg, #f2d7a4, #c99a5b 55%, #e9c78e);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d46a8a, #e8a4b8);
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 30px rgba(212, 106, 138, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(212, 106, 138, 0.42);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: white;
+  color: #d46a8a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1.5px solid #f0cdd8;
+  box-shadow: 0 6px 18px rgba(212, 106, 138, 0.1);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-soft:hover {
+  background: #fff5f8;
+  transform: translateY(-2px);
+}
+
+.section-heading {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+  color: #4a3640;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.section-kicker {
+  font-family: var(--font-dancing), "Dancing Script", cursive;
+  color: #d46a8a;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #1a1215;
+  box-shadow: 0 10px 30px rgba(74, 54, 64, 0.12);
+}
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.video-frame .play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to top, rgba(74, 54, 64, 0.45), rgba(74, 54, 64, 0.05));
+  cursor: pointer;
+  transition: background 0.25s ease;
+  border: none;
+  width: 100%;
+}
+.video-frame .play-overlay:hover {
+  background: linear-gradient(to top, rgba(74, 54, 64, 0.55), rgba(74, 54, 64, 0.1));
+}
+.play-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: #d46a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+.play-overlay:hover .play-badge {
+  transform: scale(1.08);
+}
+
+.tape {
+  position: absolute;
+  width: 78px;
+  height: 28px;
+  background: rgba(255, 245, 235, 0.75);
+  border: 1px solid rgba(212, 163, 115, 0.25);
+  backdrop-filter: blur(2px);
+  z-index: 5;
+  transform: rotate(-6deg);
+  border-radius: 2px;
+}
+.tape.tape-r {
+  transform: rotate(7deg);
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(74, 54, 64, 0.06) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-bob,
+  .animate-pulse-soft,
+  .animate-spin-slow,
+  .theatre-float,
+  .theatre-sparkle,
+  .theatre-curtain-sway,
+  .theatre-spotlight {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
